@@ -1,5 +1,5 @@
 ---
-title: "Please Stop, You’re Burning My Tokens: How ARTEX Knows When Its Agents Are Done"
+title: "AI, Please Stop, You’re Burning My Tokens: How ARTEX Knows When Its Agents Are Done"
 date: "2026-11-04T20:00:00+08:00"
 description: "A plain-language code trace of how ARTEX decides its agents are done, how it waits without burning tokens, and the stop conditions that end a run."
 summary: "A plain-language code trace of how ARTEX decides its agents are done, how it waits without burning tokens, and the stop conditions that end a run."
