@@ -1,0 +1,73 @@
+baseURL: "https://zWorldDz.github.io/"
+languageCode: "zh-tw"
+defaultContentLanguage: "zh-tw"
+hasCJKLanguage: true
+theme: "PaperMod"
+title: "zWorldDz 的部落格" # TODO: 改成你的網站標題
+enableRobotsTXT: true
+
+caches:
+  images:
+    dir: ":cacheDir/images"
+
+pagination:
+  pagerSize: 10
+
+params:
+  env: "production"
+  author: "zWorldDz" # TODO: 改成你的作者名稱
+  description: "zWorldDz 的個人部落格" # TODO: 改成網站描述
+  defaultTheme: "auto"
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowToc: true
+  # 首頁資訊模式（預設關閉，顯示文章列表）。TODO: 如需啟用請取消註解
+  # homeInfoParams:
+  #   Title: "嗨 👋"
+  #   Content: "歡迎來到我的部落格"
+  socialIcons:
+    - name: "github"
+      url: "https://github.com/zWorldDz"
+    # TODO: 其他社群連結
+    # - name: "x"
+    #   url: "https://x.com/yourname"
+    # - name: "rss"
+    #   url: "index.xml"
+
+outputs:
+  home:
+    - "HTML"
+    - "RSS"
+    - "JSON"
+
+taxonomies:
+  category: "categories"
+  tag: "tags"
+  series: "series"
+
+menu:
+  main:
+    - identifier: "posts"
+      name: "文章"
+      url: "/posts/"
+      weight: 10
+    - identifier: "categories"
+      name: "分類"
+      url: "/categories/"
+      weight: 20
+    - identifier: "tags"
+      name: "標籤"
+      url: "/tags/"
+      weight: 30
+    - identifier: "search"
+      name: "搜尋"
+      url: "/search/"
+      weight: 40
+    - identifier: "about"
+      name: "關於"
+      url: "/about/"
+      weight: 50
+# TODO: 自訂網域請新增 static/CNAME
