@@ -71,3 +71,8 @@ menu:
       url: "/about/"
       weight: 50
 # TODO: 自訂網域請新增 static/CNAME
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
