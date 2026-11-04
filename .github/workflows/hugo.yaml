@@ -7,7 +7,7 @@ env:
   NODE_VERSION: 24.22.1
 
   # Set the build time zone
-  TZ: Asia/Taipei
+  TZ: Asia/Singapore
 on:
   push:
     branches:

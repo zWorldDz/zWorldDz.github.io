@@ -1,8 +1,7 @@
 ---
-title: "關於"
+title: "About"
 ShowReadingTime: false
 ShowToc: false
 ---
 
-<!-- TODO: 撰寫自我介紹 -->
-這裡是關於我的頁面（待補）。
+Hi, I'm zWorldDz. I write about AI agents, security and building things.

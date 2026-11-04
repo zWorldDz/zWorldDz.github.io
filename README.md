@@ -1,13 +1,15 @@
 # zWorldDz.github.io
 
-使用 [Hugo](https://gohugo.io/) + [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 主題的部落格。
+Source for [zWorldDz's Blog](https://zworlddz.github.io/), built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme.
 
-## 新增文章
+## Add a post
+
 ```bash
 git clone --recurse-submodules https://github.com/zWorldDz/zWorldDz.github.io.git
-hugo new content posts/xxx.md   # 寫完把 draft 改成 false
-hugo server -D                  # 本機預覽
+hugo new content posts/xxx.md   # set draft: false when ready
+hugo server -D                  # local preview
 ```
 
-## 部署
-推送到 `main` 分支後，GitHub Actions 會自動建置並部署到 https://zWorldDz.github.io/ 。
+## Deploy
+
+Pushing to `main` triggers GitHub Actions, which builds the site and deploys it to GitHub Pages at https://zworlddz.github.io/.

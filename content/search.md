@@ -1,6 +1,6 @@
 ---
-title: "搜尋"
+title: "Search"
 layout: "search"
 summary: "search"
-placeholder: "輸入關鍵字…"
+placeholder: "Search posts..."
 ---
