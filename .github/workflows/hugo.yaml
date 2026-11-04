@@ -141,5 +141,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5Step 3In the project configuration file in the root of your local Git repository, set the location of the image cache to the cacheDir as shown below.hugo.
-
+        uses: actions/deploy-pages@v5
