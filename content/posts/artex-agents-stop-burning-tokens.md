@@ -8,29 +8,22 @@ categories: ["AI Agents"]
 ShowToc: true
 draft: false
 ---
-
 <div class="artex-post" lang="en">
 <div class="artex-hero">
-    <p class="kicker">A code-reading field report on ARTEX v0.3.15</p>
-    <p class="hero-title">AI, Please Stop, You’re Burning My Tokens</p>
-    <p class="dek">How ARTEX decides its agents are done. Idle waiting is cheap. An active run has no token cap.</p>
-    <div class="meter" id="meter" role="img" aria-label="Illustration: a token meter fills up until a brake line stops it.">
-      <div class="meter-track" id="track"><span class="brake-line" aria-hidden="true"></span></div>
-      <div class="meter-label" aria-hidden="true">
-    
-        <span class="meter-state" id="state">agent thinking…</span>
-      </div>
-    </div>
-  </div>
+<p class="kicker">A code-reading field report on ARTEX v0.3.15</p>
+<p class="hero-title">AI, Please Stop, You’re Burning My Tokens</p>
+<p class="dek">How ARTEX decides its agents are done. Idle waiting is cheap. An active run has no token cap.</p>
+<div class="meter" id="meter" role="img" aria-label="Illustration: a token meter fills up until a brake line stops it.">
+<div class="meter-track" id="track"><span class="brake-line" aria-hidden="true"></span></div>
+<div class="meter-label" aria-hidden="true">
+<span class="meter-state" id="state">agent thinking…</span>
 </div>
-
+</div>
+</div>
+</div>
 <p>AI agents have one bad habit: they love to keep going. Give one a goal and a set of tools, and it will happily call tool after tool, think out loud, retry, and think out loud again. Every one of those steps is an LLM call, and every LLM call costs tokens. Tokens cost money.</p>
-
 <p>So the most important question you can ask about any agent system isn’t “how smart is it?” It’s <strong>“how does it know when to stop?”</strong></p>
-
 <p>Spent some time looking for the version of ARTEX before it became famous and setting up my friend Grok to read through the source code of <strong>ARTEX</strong>. This post walks through what was found: who is allowed to say “done”, how the system waits without burning money, and which brakes actually end a run.</p>
-
-
 <section class="tldr"><h2 id="the-short-answer">The short answer</h2><p>
 Workers never write the task’s final status. A task reaches a final status when the planner round reports the goals met, when no goal is open and no ticket is open or running, or when a deadline you set runs out. Delete and archive remove the task and leave no verdict.</p>
 <p>In a bit more detail:</p>
@@ -380,44 +373,43 @@ Workers never write the task’s final status. A task reaches a final status whe
 </ol>
 </div><aside class="note method"><p><strong>A note on method.</strong> This post is based on a static analysis and code review of <strong>ARTEX v0.3.15</strong>, done with <strong>Grok</strong> as an AI assistant. Grok was used to read and trace the source. The tests were read but not run, and no real runtime logs are quoted, so everything here describes what the code says, not measured behaviour. File and line references in the footnotes point to that version.</p></aside>
 </div>
-
 <script>
 (function () {
-  if(!document.getElementById('meter'))return;
-  // ----- token meter -----
-  var track = document.getElementById('track');
-  var meter = document.getElementById('meter');
-  var count = document.getElementById('count');
-  var state = document.getElementById('state');
-  var narrow = window.matchMedia('(max-width: 560px)').matches;
-  var total = narrow ? 32 : 48;
-  var stopAt = Math.round(total * 0.68);
-  var segs = [];
-  for (var i = 0; i < total; i++) {
-    var s = document.createElement('span');
-    s.className = 'seg';
-    track.insertBefore(s, track.lastElementChild);
-    segs.push(s);
-  }
-  meter.style.setProperty('--stop', 'calc(' + (stopAt / total * 100) + '% - 2px)');
-  var perSeg = 1873;
-  function finish() {
-    for (var j = 0; j < stopAt; j++) segs[j].className = 'seg on';
-    segs[stopAt - 1].className = 'seg hot';
-    if (count) count.textContent = (stopAt * perSeg).toLocaleString('en-US');
-    state.textContent = 'illustration only';
-    meter.classList.add('stopped');
-  }
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { finish(); }
-  else {
-    var n = 0;
-    var timer = setInterval(function () {
-      if (n >= stopAt) { clearInterval(timer); finish(); return; }
-      segs[n].className = 'seg on';
-      n++;
-      if (count) count.textContent = (n * perSeg).toLocaleString('en-US');
-    }, 55);
-  }
+if(!document.getElementById('meter'))return;
+// ----- token meter -----
+var track = document.getElementById('track');
+var meter = document.getElementById('meter');
+var count = document.getElementById('count');
+var state = document.getElementById('state');
+var narrow = window.matchMedia('(max-width: 560px)').matches;
+var total = narrow ? 32 : 48;
+var stopAt = Math.round(total * 0.68);
+var segs = [];
+for (var i = 0; i < total; i++) {
+var s = document.createElement('span');
+s.className = 'seg';
+track.insertBefore(s, track.lastElementChild);
+segs.push(s);
+}
+meter.style.setProperty('--stop', 'calc(' + (stopAt / total * 100) + '% - 2px)');
+var perSeg = 1873;
+function finish() {
+for (var j = 0; j < stopAt; j++) segs[j].className = 'seg on';
+segs[stopAt - 1].className = 'seg hot';
+if (count) count.textContent = (stopAt * perSeg).toLocaleString('en-US');
+state.textContent = 'illustration only';
+meter.classList.add('stopped');
+}
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) { finish(); }
+else {
+var n = 0;
+var timer = setInterval(function () {
+if (n >= stopAt) { clearInterval(timer); finish(); return; }
+segs[n].className = 'seg on';
+n++;
+if (count) count.textContent = (n * perSeg).toLocaleString('en-US');
+}, 55);
+}
 })();
 </script>
