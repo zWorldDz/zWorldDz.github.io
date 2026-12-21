@@ -1,6 +1,6 @@
 ---
 title: "ghostSCAN: A Multi-Agent Pipeline to Find CVE (PART 1)"
-date: "2026-12-21T17:30:00+08:00"
+date: "2026-12-21T17:00:00+08:00"
 description: "How I built ghostSCAN, a personal multi-agent pipeline that audits GitHub projects with LLMs and verifies hidden logic bugs in isolated local containers."
 summary: "How I built ghostSCAN, a personal multi-agent pipeline that audits GitHub projects with LLMs and verifies hidden logic bugs in isolated local containers."
 tags: ["ghostSCAN", "AI Agents", "Security", "CVE", "Orca"]
